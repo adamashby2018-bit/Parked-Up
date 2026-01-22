@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <script>
+        function generateIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#0066CC';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Shield shape
+            ctx.fillStyle = '#004C99';
+            ctx.beginPath();
+            ctx.moveTo(size/2, size*0.15);
+            ctx.lineTo(size*0.2, size*0.3);
+            ctx.lineTo(size*0.2, size*0.6);
+            ctx.quadraticCurveTo(size*0.2, size*0.85, size/2, size*0.95);
+            ctx.quadraticCurveTo(size*0.8, size*0.85, size*0.8, size*0.6);
+            ctx.lineTo(size*0.8, size*0.3);
+            ctx.closePath();
+            ctx.fill();
+            
+            // P letter
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size*0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('P', size/2, size*0.55);
+        }
+        
+        generateIcon('canvas192', 192);
+        generateIcon('canvas512', 512);
+        
+        // Download icons
+        setTimeout(() => {
+            const canvas192 = document.getElementById('canvas192');
+            const canvas512 = document.getElementById('canvas512');
+            
+            const link192 = document.createElement('a');
+            link192.download = 'icon-192.png';
+            link192.href = canvas192.toDataURL();
+            link192.click();
+            
+            setTimeout(() => {
+                const link512 = document.createElement('a');
+                link512.download = 'icon-512.png';
+                link512.href = canvas512.toDataURL();
+                link512.click();
+            }, 100);
+        }, 100);
+    </script>
+</body>
+</html>

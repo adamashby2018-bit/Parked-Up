@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0066CC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Perth Accessible Parking</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 8V14C4 22 16 30 16 30C16 30 28 22 28 14V8L16 2Z" fill="currentColor"/>
+                    <text x="16" y="20" font-size="16" font-weight="bold" fill="white" text-anchor="middle">P</text>
+                </svg>
+                <h1>Perth Accessible Parking</h1>
+            </div>
+            <button class="filter-toggle" id="filterToggle" aria-label="Toggle filters">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                    <circle cx="7" cy="6" r="2" fill="white"/>
+                    <circle cx="17" cy="12" r="2" fill="white"/>
+                    <circle cx="10" cy="18" r="2" fill="white"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter Panel -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-content">
+            <h2>Filters</h2>
+            
+            <div class="filter-group">
+                <label>Parking Type</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterACROD" checked>
+                        <span>ACROD Bays</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterReserved" checked>
+                        <span>Reserved Spaces</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterWide" checked>
+                        <span>Wide Bays</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Facilities</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterWheelchair">
+                        <span>Wheelchair Access</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterElevator">
+                        <span>Elevator Available</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterToilet">
+                        <span>Accessible Toilets</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Availability</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterFree">
+                        <span>Free Parking</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterPaid">
+                        <span>Paid Parking</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-apply" id="applyFilters">Apply Filters</button>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="8" r="6"/>
+                <path d="M13 13L18 18"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search location or address..." autocomplete="off">
+            <button class="location-btn" id="locationBtn" aria-label="Use my location">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="10" cy="10" r="3"/>
+                    <path d="M10 1V4M10 16V19M1 10H4M16 10H19"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Map Container -->
+    <div id="map" class="map-container"></div>
+
+    <!-- Location List -->
+    <div class="location-list" id="locationList">
+        <div class="list-header">
+            <h3>Nearby Parking</h3>
+            <span class="result-count" id="resultCount">Loading...</span>
+        </div>
+        <div class="location-items" id="locationItems">
+            <!-- Location cards will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6L18 18"/>
+                </svg>
+            </button>
+            <div id="modalBody">
+                <!-- Detail content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading parking locations...</p>
+    </div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+    </script>
+</body>
+</html>
